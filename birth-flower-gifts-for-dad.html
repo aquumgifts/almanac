@@ -51,6 +51,11 @@ table.tabla th { font-weight: normal; font-size: 0.8em; letter-spacing: 0.12em; 
 .ramo-lista { font-style: italic; color: var(--suave); }
 .dibujo-flor { float: right; width: 120px; height: 120px; margin: 4px 0 12px 18px; }
 .dibujo-flor svg { width: 100%; height: 100%; }
+.dibujos-12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+.dibujos-12 figure { margin: 0; text-align: center; }
+.dibujos-12 .dibujo-flor { float: none; margin: 0 auto 4px; width: 100px; height: 100px; }
+.dibujos-12 figcaption { font-size: .9em; color: var(--suave); }
+@media (max-width: 560px) { .dibujos-12 { grid-template-columns: repeat(3, 1fr); } }
 .pin img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); }
 .destacado { display: flex; gap: 18px; align-items: center; margin: 26px 0 8px; padding: 16px; border: 1px solid var(--linea); background: #fbf8f3; text-decoration: none; color: inherit; }
 .destacado img { width: 110px; height: auto; border: 1px solid var(--linea); flex: none; }
