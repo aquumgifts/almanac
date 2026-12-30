@@ -210,7 +210,63 @@ header .boton { padding: 10px 16px; font-size: 11px; white-space: nowrap; }
 <p class="aviso">Written by the team behind Aquum, a small birth flower gift shop. <a href="disclosure.html">How we make money</a>.</p>
 <figure class="pin"><img src="pines/mi-flor-720.jpg" data-pin-media="https://aquumgifts.github.io/almanac/pines/mi-flor.png" alt="What Is My Birth Flower? Find It by Your Date of Birth" width="720" height="1080" decoding="async" /></figure>
 
-<p>Your birth flower comes from your date of birth, but only the <strong>month</strong> counts, not the day: someone born on March 3 and someone born on March 30 share the daffodil. Find your month below to see your flower, what it means, and your month's second flower.</p>
+<p>Your birth flower comes from your date of birth, but only the <strong>month</strong> counts, not the day: someone born on March 3 and someone born on March 30 share the daffodil.</p>
+<div class="buscador">
+<label for="fecha">Birthday</label>
+<input type="date" id="fecha" />
+<div id="resultado" class="resultado" hidden></div>
+</div>
+<script src="flores.js"></script>
+<script>
+(function () {
+  var FLORES = [
+    ["January", "Carnation", "love that doesn't give up", "Snowdrop", "hope", "january-birth-flower-carnation"],
+    ["February", "Violet", "quiet loyalty", "Primrose", "youth and new love", "february-birth-flower-violet"],
+    ["March", "Daffodil", "new beginnings", "Jonquil", "affection and desire", "march-birth-flower-daffodil"],
+    ["April", "Daisy", "uncomplicated joy", "Sweet pea", "blissful pleasure", "april-birth-flower-daisy"],
+    ["May", "Lily of the valley", "happiness returns", "Hawthorn", "hope", "may-birth-flower-lily-of-the-valley"],
+    ["June", "Rose", "love in all its forms", "Honeysuckle", "devoted affection", "june-birth-flower-rose"],
+    ["July", "Larkspur", "an open heart", "Water lily", "purity and rebirth", "july-birth-flower-larkspur"],
+    ["August", "Gladiolus", "strength of character", "Poppy", "imagination and remembrance", "august-birth-flower-gladiolus"],
+    ["September", "Aster", "wisdom and patience", "Morning glory", "affection", "september-birth-flower-aster"],
+    ["October", "Marigold", "warmth that stays", "Cosmos", "order, harmony and peace", "october-birth-flower-marigold"],
+    ["November", "Chrysanthemum", "honest friendship and good fortune", "", "", "november-birth-flower-chrysanthemum"],
+    ["December", "Paperwhite", "good wishes for what's ahead", "Holly", "protection and good cheer", "december-birth-flower-paperwhite"]
+  ];
+  var campo = document.getElementById("fecha");
+  var caja = document.getElementById("resultado");
+  campo.addEventListener("change", function () {
+    var partes = campo.value.split("-");
+    var f = FLORES[Number(partes[1]) - 1];
+    if (!f) { caja.hidden = true; return; }
+    caja.innerHTML = "";
+    var mes = document.createElement("p"); mes.className = "mes"; mes.textContent = "Born in " + f[0];
+    var flor = document.createElement("p"); flor.className = "flor"; flor.textContent = f[1];
+    var sig = document.createElement("p"); sig.textContent = "It means " + f[2] + ".";
+    caja.append(mes, flor, sig);
+    if (window.aquumFlor) {
+      var dibujos = document.createElement("div"); dibujos.className = "dibujos";
+      var dibujo = function (svg, nombre, tam) { return '<figure><svg width="' + tam + '" height="' + tam + '" viewBox="-52 -52 104 104" aria-hidden="true">' + svg + '</svg><figcaption>' + nombre + '</figcaption></figure>'; };
+      var m = Number(partes[1]) - 1;
+      dibujos.innerHTML = dibujo(aquumFlor(m), f[1], 120) + (f[3] ? dibujo(aquumFlorSegunda(m), f[3], 84) : "");
+      caja.append(dibujos);
+    }
+    if (f[3]) {
+      // Cada segunda flor tiene su guía: snowdrop → snowdrop-birth-flower-meaning.html
+      var seg = document.createElement("p"); seg.className = "segunda";
+      var enlaceSeg = document.createElement("a");
+      enlaceSeg.href = f[3].toLowerCase().replace(/ /g, "-") + "-birth-flower-meaning.html";
+      enlaceSeg.textContent = f[3];
+      seg.append("Second flower: ", enlaceSeg, ", " + f[4] + ".");
+      caja.append(seg);
+    }
+    var enlace = document.createElement("a"); enlace.href = f[5] + ".html"; enlace.textContent = "Read the full " + f[0] + " guide";
+    caja.append(enlace);
+    caja.hidden = false;
+  });
+})();
+</script>
+<p>Find your month below to see your flower, what it means, and your month's second flower.</p>
 <h2>Find your birth flower</h2>
 <ul><li><strong>Born in January?</strong> Your flower is the <strong>carnation</strong>: love that doesn't give up. Second flower: <a href="snowdrop-birth-flower-meaning.html">snowdrop</a>. <a href="january-birth-flower-carnation.html">Read more</a></li><li><strong>Born in February?</strong> Your flower is the <strong>violet</strong>: quiet loyalty. Second flower: <a href="primrose-birth-flower-meaning.html">primrose</a>. <a href="february-birth-flower-violet.html">Read more</a></li><li><strong>Born in March?</strong> Your flower is the <strong>daffodil</strong>: new beginnings. Second flower: <a href="jonquil-birth-flower-meaning.html">jonquil</a>. <a href="march-birth-flower-daffodil.html">Read more</a></li><li><strong>Born in April?</strong> Your flower is the <strong>daisy</strong>: uncomplicated joy. Second flower: <a href="sweet-pea-birth-flower-meaning.html">sweet pea</a>. <a href="april-birth-flower-daisy.html">Read more</a></li><li><strong>Born in May?</strong> Your flower is the <strong>lily of the valley</strong>: happiness returns. Second flower: <a href="hawthorn-birth-flower-meaning.html">hawthorn</a>. <a href="may-birth-flower-lily-of-the-valley.html">Read more</a></li><li><strong>Born in June?</strong> Your flower is the <strong>rose</strong>: love in all its forms. Second flower: <a href="honeysuckle-birth-flower-meaning.html">honeysuckle</a>. <a href="june-birth-flower-rose.html">Read more</a></li><li><strong>Born in July?</strong> Your flower is the <strong>larkspur</strong>: an open heart. Second flower: <a href="water-lily-birth-flower-meaning.html">water lily</a>. <a href="july-birth-flower-larkspur.html">Read more</a></li><li><strong>Born in August?</strong> Your flower is the <strong>gladiolus</strong>: strength of character. Second flower: <a href="poppy-birth-flower-meaning.html">poppy</a>. <a href="august-birth-flower-gladiolus.html">Read more</a></li><li><strong>Born in September?</strong> Your flower is the <strong>aster</strong>: wisdom and patience. Second flower: <a href="morning-glory-birth-flower-meaning.html">morning glory</a>. <a href="september-birth-flower-aster.html">Read more</a></li><li><strong>Born in October?</strong> Your flower is the <strong>marigold</strong>: warmth that stays. Second flower: <a href="cosmos-birth-flower-meaning.html">cosmos</a>. <a href="october-birth-flower-marigold.html">Read more</a></li><li><strong>Born in November?</strong> Your flower is the <strong>chrysanthemum</strong>: honest friendship and good fortune. <a href="november-birth-flower-chrysanthemum.html">Read more</a></li><li><strong>Born in December?</strong> Your flower is the <strong>paperwhite</strong>: good wishes for what's ahead. Second flower: <a href="holly-birth-flower-meaning.html">holly</a>. <a href="december-birth-flower-paperwhite.html">Read more</a></li></ul>
 <p>All twelve in twenty seconds:</p>
